@@ -1,9 +1,7 @@
 library(chromote)
 library(jsonlite)
 
-# =========================================================
-# PEGAR CÓDIGOS ÚNICOS DAS ESCOLAS
-# =========================================================
+
 
 escolas_pb <- unique(
   as.character(inse_2023_pb$ID_ESCOLA)
@@ -16,25 +14,18 @@ escolas_pb <- escolas_pb[
 ]
 
 
-# =========================================================
-# TOTAL DE ESCOLAS
-# =========================================================
 
 total <- length(escolas_pb)
 
 
-# =========================================================
-# PERCORRER TODAS AS ESCOLAS
-# =========================================================
+
 
 for (i in seq_along(escolas_pb)) {
   
   id_escola <- escolas_pb[i]
   
   
-  # =======================================================
-  # PROGRESSO
-  # =======================================================
+  
   
   processadas <- i - 1
   
@@ -112,9 +103,7 @@ for (i in seq_along(escolas_pb)) {
   )
   
 }
-  # =========================================================
-  # ABRIR NAVEGADOR
-  # =========================================================
+  
   
   navegador <- ChromoteSession$new()
   navegador$default_timeout <- 60
@@ -125,9 +114,7 @@ for (i in seq_along(escolas_pb)) {
   )
   
   
-  # =========================================================
-  # URL
-  # =========================================================
+  
   
   url <- paste0(
     "https://saeb.inep.gov.br/saeb/resultado-final-externo/boletim",
@@ -146,9 +133,7 @@ for (i in seq_along(escolas_pb)) {
   Sys.sleep(5)
   
   
-  # =========================================================
-  # FUNÇÃO: CLICAR NA DISCIPLINA
-  # =========================================================
+  
   
   clicar_disciplina <- function(nome_disciplina) {
     
@@ -203,9 +188,7 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # FUNÇÃO: CLICAR NA ETAPA
-  # =========================================================
+  
   
   clicar_etapa <- function(etapa) {
     
@@ -252,9 +235,6 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # FUNÇÃO: EXTRAIR ANO + PROFICIÊNCIA
-  # =========================================================
   
   extrair_dados_pb <- function() {
     
@@ -360,9 +340,7 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # FUNÇÃO: CRIAR ESTRUTURA PARA O JSON
-  # =========================================================
+  
   
   criar_registro_pb <- function(
     disciplina,
@@ -370,9 +348,7 @@ for (i in seq_along(escolas_pb)) {
     dados
   ) {
     
-    # -------------------------------------------------------
-    # NÃO ENCONTROU DADOS
-    # -------------------------------------------------------
+    
     
     if (
       is.null(dados) ||
@@ -399,9 +375,7 @@ for (i in seq_along(escolas_pb)) {
     } else {
       
       
-      # -----------------------------------------------------
-      # ENCONTROU DADOS
-      # -----------------------------------------------------
+     
       
       nova_escola_pb <- list(
         
@@ -443,16 +417,12 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # LISTA DE REGISTROS
-  # =========================================================
+  
   
   registros <- list()
   
   
-  # =========================================================
-  # 1. LÍNGUA PORTUGUESA
-  # =========================================================
+  
   
   cat("\nLÍNGUA PORTUGUESA\n")
   
@@ -466,9 +436,7 @@ for (i in seq_along(escolas_pb)) {
     Sys.sleep(4)
     
     
-    # =======================================================
-    # PORTUGUÊS - 9º ANO
-    # =======================================================
+
     
     cat(
       "→ 9º ano de Ensino Fundamental\n"
@@ -500,9 +468,7 @@ for (i in seq_along(escolas_pb)) {
       )
     
     
-    # =======================================================
-    # PORTUGUÊS - ENSINO MÉDIO
-    # =======================================================
+  
     
     cat(
       "→ 3ª/4ª série do Ensino Médio\n"
@@ -537,9 +503,7 @@ for (i in seq_along(escolas_pb)) {
   } else {
     
     
-    # =======================================================
-    # PORTUGUÊS NÃO ENCONTRADO
-    # =======================================================
+    
     
     registros[[length(registros) + 1]] <-
       criar_registro(
@@ -559,9 +523,7 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # 2. MATEMÁTICA
-  # =========================================================
+  
   
   cat("\nMATEMÁTICA\n")
   
@@ -609,9 +571,7 @@ for (i in seq_along(escolas_pb)) {
       )
     
     
-    # =======================================================
-    # MATEMÁTICA - ENSINO MÉDIO
-    # =======================================================
+    
     
     cat(
       "→ 3ª/4ª série do Ensino Médio\n"
@@ -646,9 +606,7 @@ for (i in seq_along(escolas_pb)) {
   } else {
     
     
-    # =======================================================
-    # MATEMÁTICA NÃO ENCONTRADA
-    # =======================================================
+   
     
     registros[[length(registros) + 1]] <-
       criar_registro(
@@ -668,9 +626,7 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # MOSTRAR RESULTADOS
-  # =========================================================
+
   
   cat("\n====================================\n")
   cat("RESULTADOS DA ESCOLA\n")
@@ -694,9 +650,7 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # LER JSON EXISTENTE
-  # =========================================================
+ 
   
   if (
     file.exists(arquivo) &&
@@ -730,9 +684,6 @@ for (i in seq_along(escolas_pb)) {
   }
   
   
-  # =========================================================
-  # REMOVER REGISTROS ANTIGOS DA MESMA ESCOLA
-  # =========================================================
   
   if (length(dados_antigos_pb) > 0) {
     
@@ -751,20 +702,14 @@ for (i in seq_along(escolas_pb)) {
     
   }
   
-  
-  # =========================================================
-  # ADICIONAR OS 4 RESULTADOS
-  # =========================================================
+
   
   dados_antigos_pb <- c(
     dados_antigos_pb,
     registros
   )
   
-  
-  # =========================================================
-  # SALVAR JSON
-  # =========================================================
+ 
   
   jsonlite::write_json(
     dados_antigos_pb,
@@ -792,9 +737,6 @@ for (i in seq_along(escolas_pb)) {
 
 
 
-# =========================================================
-# PEGAR CÓDIGOS ÚNICOS DAS ESCOLAS
-# =========================================================
 
 escolas_pb <- unique(
   inse_2023_pb$ID_ESCOLA
@@ -807,9 +749,7 @@ escolas_pb <- escolas_pb[
 ]
 
 
-# =========================================================
-# PERCORRER TODAS AS ESCOLAS
-# =========================================================
+
 
 for (id_escola in escolas_pb) {
   
